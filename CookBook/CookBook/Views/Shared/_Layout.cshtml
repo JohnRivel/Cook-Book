@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - CookBook</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="@ViewData["BodyClass"]">
+    <nav class="navbar">
+        <a class="brand" href="/Recipes/Index">🍳 CookBook</a>
+        <div class="nav-links">
+            <a href="/Recipes/Index">All Recipes</a>
+            <a href="/Recipes/Index?category=Breakfast">Breakfast</a>
+            <a href="/Recipes/Index?category=Lunch">Lunch</a>
+            <a href="/Recipes/Index?category=Dinner">Dinner</a>
+            <a href="/Recipes/Index?category=Dessert">Dessert</a>
+            <a href="/Recipes/Favorites">★ Favorites</a>
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <a href="/Recipes/Create">+ Add Recipe</a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                    @Html.AntiForgeryToken()
+                    <span class="user-name">@User.Identity.Name</span>
+                    <button type="submit" class="link-button">Log out</button>
+                </form>
+            }
+            else
+            {
+                <a href="/Account/Login">Log in</a>
+            }
+        </div>
+    </nav>
+
+    <main class="container">
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert">@TempData["Message"]</div>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

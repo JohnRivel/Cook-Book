@@ -1,0 +1,37 @@
+@model Recipe
+@{
+    ViewData["Title"] = "Add Recipe";
+    ViewData["BodyClass"] = "bg-recipes";
+}
+
+<div class="form-card">
+    <h1>Add Recipe</h1>
+
+    <form asp-controller="Recipes" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="validation-summary"></div>
+
+        <label asp-for="Title">Title</label>
+        <input asp-for="Title" />
+
+        <label asp-for="Category">Category</label>
+        <select asp-for="Category" asp-items="Html.GetEnumSelectList<RecipeCategory>()"></select>
+
+        <label asp-for="Description">Description</label>
+        <textarea asp-for="Description" rows="2"></textarea>
+
+        <label asp-for="Ingredients">Ingredients (one per line)</label>
+        <textarea asp-for="Ingredients" rows="6"></textarea>
+
+        <label asp-for="Instructions">Instructions (one step per line)</label>
+        <textarea asp-for="Instructions" rows="6"></textarea>
+
+        <label asp-for="PrepTimeMinutes">Prep time (minutes)</label>
+        <input asp-for="PrepTimeMinutes" type="number" />
+
+        <label asp-for="Servings">Servings</label>
+        <input asp-for="Servings" type="number" />
+
+        <button type="submit" class="btn-primary">Save Recipe</button>
+    </form>
+</div>

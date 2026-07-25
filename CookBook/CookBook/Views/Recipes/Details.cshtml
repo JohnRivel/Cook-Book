@@ -1,0 +1,42 @@
+@model Recipe
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["BodyClass"] = "bg-recipes";
+}
+
+<a href="/Recipes/Index">&larr; Back to recipes</a>
+
+<h1>@Model.Title</h1>
+<span class="badge">@Model.Category</span>
+<p class="meta">⏱ @Model.PrepTimeMinutes min · 🍽 @Model.Servings servings · Added by @Model.CreatedBy</p>
+
+<p>@Model.Description</p>
+
+<h3>Ingredients</h3>
+<ul>
+    @foreach (var line in Model.Ingredients.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+    {
+        <li>@line.Trim()</li>
+    }
+</ul>
+
+<h3>Instructions</h3>
+<ol>
+    @foreach (var line in Model.Instructions.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+    {
+        <li>@line.TrimStart('1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.', ' ')</li>
+    }
+</ol>
+
+<div class="card-actions">
+    <form asp-controller="Recipes" asp-action="ToggleFavorite" method="post" class="inline-form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="returnUrl" value="/Recipes/Details/@Model.Id" />
+        <button type="submit" class="link-button">
+            @((bool)ViewBag.IsFavorite ? "★ Favorited" : "☆ Add to Favorites")
+        </button>
+    </form>
+    <a href="/Recipes/Edit/@Model.Id">Edit</a>
+    <a href="/Recipes/Delete/@Model.Id">Delete</a>
+</div>

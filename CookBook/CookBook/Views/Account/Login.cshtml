@@ -1,0 +1,25 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+    ViewData["BodyClass"] = "bg-login";
+}
+
+<div class="form-card">
+    <h1>Log in</h1>
+    <p class="hint">Demo accounts: <code>admin / admin123</code> or <code>chef / chef123</code></p>
+
+    <form asp-controller="Account" asp-action="Login" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div asp-validation-summary="All" class="validation-summary"></div>
+
+        <label asp-for="Username">Username</label>
+        <input asp-for="Username" autofocus />
+
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" type="password" />
+
+        <button type="submit" class="btn-primary">Log in</button>
+    </form>
+</div>

@@ -1,0 +1,158 @@
+:root {
+    --primary: #d9622b;
+    --bg: #fdf8f3;
+    --card-bg: #ffffff;
+    --text: #2c2620;
+    --border: #eadfd2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+}
+
+/* Page-specific background photos. Each body gets a fixed, cover-sized
+   photo behind a semi-transparent wash so text/cards stay readable. */
+body.bg-login,
+body.bg-dashboard,
+body.bg-recipes {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+body.bg-login { background-image: linear-gradient(rgba(253,248,243,0.55), rgba(253,248,243,0.55)), url('/images/login-bg.png'); }
+body.bg-dashboard { background-image: linear-gradient(rgba(253,248,243,0.6), rgba(253,248,243,0.6)), url('/images/dashboard-bg.png'); }
+body.bg-recipes { background-image: linear-gradient(rgba(253,248,243,0.6), rgba(253,248,243,0.6)), url('/images/recipes-bg.png'); }
+
+body.bg-login .navbar,
+body.bg-dashboard .navbar,
+body.bg-recipes .navbar {
+    background: rgba(255,255,255,0.9);
+}
+
+body.bg-login .form-card {
+    margin: 60px auto;
+    background: rgba(255,255,255,0.94);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: var(--primary);
+}
+
+.nav-links a, .nav-links .link-button {
+    margin-left: 16px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover, .link-button:hover { color: var(--primary); }
+
+.link-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+}
+
+.inline-form { display: inline; }
+
+.user-name { margin-left: 16px; font-weight: 600; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 24px; }
+
+.alert {
+    background: #eafaf0;
+    border: 1px solid #b9e6c9;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.recipe-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.recipe-card h3 { margin: 0 0 6px; }
+.recipe-card a { color: var(--text); text-decoration: none; }
+.recipe-card a:hover { color: var(--primary); }
+
+.badge {
+    display: inline-block;
+    background: #fbe8db;
+    color: var(--primary);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.meta { font-size: 0.85rem; color: #7a6f61; }
+
+.card-actions { margin-top: 10px; display: flex; gap: 12px; align-items: center; }
+.card-actions a { color: var(--primary); text-decoration: none; font-size: 0.9rem; }
+
+.form-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 560px;
+}
+
+.form-card label { display: block; margin-top: 12px; font-weight: 600; font-size: 0.9rem; }
+.form-card input, .form-card select, .form-card textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 4px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.btn-primary, .btn-danger, .btn-secondary {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-danger { background: #c0392b; color: white; }
+.btn-secondary { background: #eee; color: var(--text); margin-left: 8px; }
+
+.validation-summary { color: #c0392b; margin-top: 8px; }
+.hint { font-size: 0.85rem; color: #7a6f61; }
+code { background: #f2e9dd; padding: 1px 5px; border-radius: 4px; }
